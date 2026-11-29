@@ -81,20 +81,16 @@ const team = [
     ],
   },
   {
-    name: "谢国忠",
-    title: "CDO",
-    background: [
-      "Teradata 中国区副总、IBM 咨询合伙人、埃森哲首席数据科学家",
-      "阳光保险集团 CDO",
-      "创业公司总经理，拥有三十年大数据与业务分析经验",
-    ],
+    name: "黄培军",
+    title: "技术合伙人",
+    background: ["武汉大学计算机本科", "知名AI公司（范式智能），从业经验4年"],
   },
   {
     name: "李尚忠",
     title: "技术合伙人",
     background: [
       "北京大学计算机硕士、中国科学院大学 AI MBA",
-      "曾任 IBM、阿里云、金山云高级解决方案专家，从业 20 年以上",
+      "曾任 IBM、阿里云、金山云高级解决方案专家，从业经验20+年",
       "保险信息系统和大模型系统建设实践先锋",
     ],
   },
@@ -169,7 +165,6 @@ function AboutPage() {
           <section id="team" className="about-team scroll-mt-24" aria-labelledby="team-title">
             <p className="about-eyebrow">CORE LEADERSHIP &amp; TALENTS</p>
             <h2 id="team-title">核心团队</h2>
-            <p className="about-body">五年创业准备，团队由行业专家+AI技术精英+老中青组合</p>
             <article className="about-founder interactive-card group">
               <img
                 className="about-founder-photo"
