@@ -255,12 +255,9 @@
 .about-experts { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; margin-top: 20px; }
 .about-portrait { overflow: hidden; background: var(--surface); }
 .about-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.about-expert-visual { display: grid; aspect-ratio: 1.92; min-height: 148px; padding: 24px 16px; place-content: center; justify-items: center; gap: 14px; color: var(--primary); background: radial-gradient(circle,var(--brand-soft),var(--surface) 75%); }
-.about-expert-visual svg { width: 54px; height: 54px; padding: 13px; background: var(--card); border: 1px solid var(--border); border-radius: 50%; box-shadow: var(--about-card-shadow); }
-.about-advisory-label { border: 1px solid color-mix(in oklab,var(--primary) 22%,var(--background)); border-radius: 20px; padding: 1px 9px; background: var(--brand-soft); font-size: 10px; font-weight: 700; letter-spacing: .04em; }
 .about-expert-copy { padding: 14px 14px 30px; }
 .about-expert h3 { font-size: 17px; }
-.about-expert h3 span { margin-left: 5px; color: var(--muted-foreground); font-size: 12px; font-weight: 400; }
+.about-expert h3 .about-expert-role { margin: 0 0 0 5px; }
 .about-expert-role { margin-top: 4px; color: var(--primary); font-size: 13px; font-weight: 600; }
 .about-expert ul { margin-top: 10px; font-size: 13px; line-height: 1.85; }
 .about-card-arrow { position: absolute; right: 4px; bottom: 2px; }

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
-import { Mail, QrCode, UserRound, UsersRound } from "lucide-react";
+import { Mail, QrCode } from "lucide-react";
 import { CardDialogTrigger } from "@/components/site/CardDialogTrigger";
 import {
   Dialog,
@@ -47,7 +47,6 @@ const partners = [
 
 const founder = {
   name: "陈云凯",
-  degree: "",
   title: "创始人 & CEO",
   photo: chenYunkai,
   lead: "前百融智能 · 九章云极合伙人",
@@ -63,7 +62,6 @@ const founder = {
 
 const advisors = {
   name: "资深 CTO 技术顾问团",
-  degree: "",
   title: "架构评审 · 行业导师 · 战略护航",
   background: [
     "美国康奈尔大学硕士、VMware 中国研发高管、IBM 技术专家",
@@ -74,18 +72,16 @@ const advisors = {
 
 const team = [
   {
-    name: "李尚忠",
-    degree: "硕士",
-    title: "技术合伙人",
+    name: "肖柏华",
+    title: "首席顾问",
     background: [
-      "北京大学计算机硕士、中国科学院大学 AI MBA",
-      "曾任 IBM、阿里云、金山云高级解决方案专家，从业 20 年以上",
-      "保险信息系统和大模型系统建设实践先锋",
+      "中国科学院自动化研究所研究员、博士生导师，IEEE 和 INCOSE 会员",
+      "研究领域为模式识别与智能系统",
+      "在国内外核心会议和期刊发表文章 30 余篇，获授权或申请专利 10 项",
     ],
   },
   {
     name: "谢国忠",
-    degree: "博士",
     title: "CDO",
     background: [
       "Teradata 中国区副总、IBM 咨询合伙人、埃森哲首席数据科学家",
@@ -94,13 +90,12 @@ const team = [
     ],
   },
   {
-    name: "肖柏华",
-    degree: "博士后",
-    title: "首席顾问",
+    name: "李尚忠",
+    title: "技术合伙人",
     background: [
-      "中国科学院自动化研究所研究员、博士生导师，IEEE 和 INCOSE 会员",
-      "研究领域为模式识别与智能系统",
-      "在国内外核心会议和期刊发表文章 30 余篇，获授权或申请专利 10 项",
+      "北京大学计算机硕士、中国科学院大学 AI MBA",
+      "曾任 IBM、阿里云、金山云高级解决方案专家，从业 20 年以上",
+      "保险信息系统和大模型系统建设实践先锋",
     ],
   },
   advisors,
@@ -205,22 +200,14 @@ function AboutPage() {
             <div className="about-experts">
               {team.map((expert) => (
                 <article key={expert.name} className="about-expert interactive-card group">
-                  <div className="about-expert-visual" aria-hidden="true">
-                    {expert === advisors ? (
-                      <>
-                        <UsersRound />
-                        <span className="about-advisory-label">CTO ADVISORY BOARD</span>
-                      </>
-                    ) : (
-                      <UserRound />
-                    )}
-                  </div>
                   <div className="about-expert-copy">
                     <h3>
                       {expert.name}
-                      {expert.degree && <span>{expert.degree}</span>}
+                      {expert !== advisors && (
+                        <span className="about-expert-role">{expert.title}</span>
+                      )}
                     </h3>
-                    <p className="about-expert-role">{expert.title}</p>
+                    {expert === advisors && <p className="about-expert-role">{expert.title}</p>}
                     <ul>
                       {expert.background.map((line) => (
                         <li key={line}>{line}</li>
@@ -228,7 +215,7 @@ function AboutPage() {
                     </ul>
                   </div>
                   <CardDialogTrigger
-                    label={`查看${expert.name}${expert.degree}档案`}
+                    label={`查看${expert.name}档案`}
                     arrowClassName="about-card-arrow"
                     onClick={(event) => openDetail(expert, event.currentTarget)}
                   />
@@ -309,9 +296,7 @@ function AboutPage() {
         >
           <DialogHeader>
             <DialogTitle>
-              {selectedExpert
-                ? `${[selectedExpert.name, selectedExpert.degree].filter(Boolean).join(" ")} · ${selectedExpert.title}`
-                : ""}
+              {selectedExpert ? `${selectedExpert.name} · ${selectedExpert.title}` : ""}
             </DialogTitle>
             <DialogDescription>学术深度与企业级实战的双轨背景</DialogDescription>
           </DialogHeader>
